@@ -1,0 +1,493 @@
+/* =========================================
+   CLASSIC REAL SPIN WHEEL
+========================================= */
+
+body {
+    background:
+        radial-gradient(circle at center, #222 0%, #0d0d0d 45%, #000 100%);
+    color: white;
+}
+
+
+/* =========================================
+   WHEEL AREA
+========================================= */
+
+.wheel-area {
+    position: relative;
+    width: min(500px, 88vw);
+    height: min(500px, 88vw);
+
+    margin: 30px auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* =========================================
+   OUTER BLACK RIM
+========================================= */
+
+.wheel-area::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #222 0%,
+            #111 65%,
+            #050505 100%
+        );
+
+    box-shadow:
+        0 8px 0 #000,
+        0 12px 25px rgba(0,0,0,.8),
+        inset 0 0 15px rgba(255,255,255,.15);
+
+    z-index: 0;
+}
+
+
+/* =========================================
+   WHEEL
+========================================= */
+
+.wheel {
+
+    position: relative;
+
+    width: 91%;
+    height: 91%;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    border: 8px solid #171717;
+
+    background:
+
+        conic-gradient(
+
+            #e74c3c 0deg 18deg,
+
+            #f1c40f 18deg 36deg,
+
+            #27ae60 36deg 54deg,
+
+            #3498db 54deg 72deg,
+
+            #9b59b6 72deg 90deg,
+
+            #e67e22 90deg 108deg,
+
+            #2ecc71 108deg 126deg,
+
+            #f39c12 126deg 144deg,
+
+            #e84393 144deg 162deg,
+
+            #2980b9 162deg 180deg,
+
+            #f1c40f 180deg 198deg,
+
+            #16a085 198deg 216deg,
+
+            #e74c3c 216deg 234deg,
+
+            #8e44ad 234deg 252deg,
+
+            #27ae60 252deg 270deg,
+
+            #d35400 270deg 288deg,
+
+            #3498db 288deg 306deg,
+
+            #c0392b 306deg 324deg,
+
+            #f39c12 324deg 342deg,
+
+            #2c3e50 342deg 360deg
+        );
+
+
+    /* REAL WHEEL BORDER */
+
+    box-shadow:
+
+        0 0 0 5px #080808,
+
+        0 0 0 9px #303030,
+
+        0 10px 20px rgba(0,0,0,.8),
+
+        inset 0 0 20px rgba(0,0,0,.65);
+
+    z-index: 2;
+
+    will-change: transform;
+}
+
+
+/* =========================================
+   SECTOR DIVIDERS
+========================================= */
+
+.wheel::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    background:
+
+        repeating-conic-gradient(
+
+            from 0deg,
+
+            rgba(255,255,255,.9) 0deg 1deg,
+
+            transparent 1deg 18deg
+
+        );
+
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   INNER CIRCLE
+========================================= */
+
+.wheel::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 38%;
+
+    height: 38%;
+
+    left: 31%;
+
+    top: 31%;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #3b3b3b 0%,
+            #151515 55%,
+            #050505 100%
+        );
+
+    border: 7px solid #080808;
+
+    box-shadow:
+
+        0 0 0 4px #444,
+
+        0 0 0 7px #111,
+
+        inset 0 0 15px #000;
+
+    z-index: 4;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   CENTER BUTTON
+========================================= */
+
+.center {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 105px;
+    height: 105px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #333 0%,
+            #111 65%,
+            #000 100%
+        );
+
+    border: 6px solid #050505;
+
+    box-shadow:
+
+        0 0 0 3px #555,
+
+        0 4px 8px #000,
+
+        inset 0 0 15px #000;
+
+    color: white;
+
+    font-size: 35px;
+
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   CLASSIC POINTER
+========================================= */
+
+.pointer {
+
+    position: absolute;
+
+    top: -12px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+
+    border-left: 22px solid transparent;
+
+    border-right: 22px solid transparent;
+
+    border-top: 55px solid #111;
+
+    filter:
+        drop-shadow(0 3px 2px #000);
+
+    z-index: 20;
+}
+
+
+/* WHITE POINTER TIP */
+
+.pointer::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: -7px;
+
+    top: -51px;
+
+    width: 14px;
+
+    height: 14px;
+
+    border-radius: 50%;
+
+    background: #eee;
+
+    border: 2px solid #111;
+
+}
+
+
+/* =========================================
+   SPINNING EFFECT
+========================================= */
+
+.wheel.spinning {
+
+    filter:
+        contrast(1.08)
+        saturate(1.15);
+
+    box-shadow:
+
+        0 0 0 5px #080808,
+
+        0 0 0 9px #303030,
+
+        0 15px 35px rgba(0,0,0,.9),
+
+        inset 0 0 25px rgba(0,0,0,.7);
+}
+
+
+/* =========================================
+   BUTTONS - CLASSIC
+========================================= */
+
+.spin-btn {
+
+    background:
+        linear-gradient(
+            #444,
+            #111
+        );
+
+    border: 2px solid #666;
+
+    color: #fff;
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.2),
+
+        0 5px 10px #000;
+}
+
+
+.stop-btn {
+
+    background:
+        linear-gradient(
+            #8d2525,
+            #3b0909
+        );
+
+    border: 2px solid #b44;
+
+    color: #fff;
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.15),
+
+        0 5px 10px #000;
+}
+
+
+.spin-btn:hover,
+.stop-btn:hover {
+
+    transform: translateY(-2px);
+
+    filter: brightness(1.2);
+}
+
+
+/* =========================================
+   TURN DISPLAY
+========================================= */
+
+.turn {
+
+    background:
+        linear-gradient(
+            #252525,
+            #111
+        );
+
+    border: 1px solid #444;
+
+    color: #eee;
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.1),
+
+        0 4px 12px #000;
+}
+
+
+/* =========================================
+   CLASSIC DARK CONTAINER
+========================================= */
+
+.container {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(35,35,35,.95),
+            rgba(10,10,10,.97)
+        );
+
+    border: 1px solid #333;
+
+    box-shadow:
+
+        0 20px 60px rgba(0,0,0,.8),
+
+        inset 0 1px rgba(255,255,255,.05);
+}
+
+
+/* =========================================
+   SPIN BUTTON PRESS
+========================================= */
+
+.spin-btn:active {
+
+    transform: translateY(2px);
+
+    box-shadow:
+
+        inset 0 3px 8px #000;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .wheel-area {
+
+        width: 90vw;
+
+        height: 90vw;
+    }
+
+    .center {
+
+        width: 75px;
+
+        height: 75px;
+
+        font-size: 26px;
+    }
+
+    .pointer {
+
+        border-left-width: 17px;
+
+        border-right-width: 17px;
+
+        border-top-width: 45px;
+    }
+
+}

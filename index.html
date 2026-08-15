@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Spin & Dare 💕</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         PAGE 1 : PLAYER NAME
+    ========================== -->
+
+    <section class="page page1 active" id="page1">
+
+        <div class="container">
+
+            <h1>🎡 SPIN & DARE</h1>
+
+            <p class="subtitle">
+                Two Players • One Crazy Wheel 💕
+            </p>
+
+            <div class="setup">
+
+                <input
+                    type="text"
+                    id="player1"
+                    placeholder="Player 1 Name"
+                >
+
+                <input
+                    type="text"
+                    id="player2"
+                    placeholder="Player 2 Name"
+                >
+
+                <button
+                    class="start-btn"
+                    onclick="startGame()"
+                >
+                    START GAME ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PAGE 2 : SPIN
+    ========================== -->
+
+    <section class="page page2" id="page2">
+
+        <div class="container">
+
+            <h1>🎡 SPIN & DARE</h1>
+
+            <p class="subtitle">
+                Two Players • One Crazy Wheel 💕
+            </p>
+
+
+            <div class="turn">
+                <span id="turnText">
+                    Player 1's Turn
+                </span>
+            </div>
+
+
+            <div class="wheel-area">
+
+                <div class="pointer">
+                    ▼
+                </div>
+
+                <div
+                    class="wheel"
+                    id="wheel"
+                >
+
+                    <div class="center">
+                        🎯
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button
+                    class="spin-btn"
+                    id="spinBtn"
+                    onclick="spinWheel()"
+                >
+                    🎡 SPIN
+                </button>
+
+                <button
+                    class="stop-btn"
+                    id="stopBtn"
+                    onclick="stopWheel()"
+                    disabled
+                >
+                    🛑 STOP
+                </button>
+
+            </div>
+
+
+            <p class="instruction">
+                Spin the wheel and press STOP whenever you want! 😈
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PAGE 3 : RESULT
+    ========================== -->
+
+    <section class="page page3" id="page3">
+
+        <div class="popup">
+
+            <div class="emoji">
+                🎉
+            </div>
+
+            <h2 id="winnerText">
+                Your Dare!
+            </h2>
+
+            <div
+                class="dare"
+                id="dareText"
+            >
+                Dare
+            </div>
+
+            <button
+                class="done-btn"
+                onclick="nextTurn()"
+            >
+                DONE ❤️
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
